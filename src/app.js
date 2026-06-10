@@ -17,4 +17,9 @@ app.use(cors({
 }),
 );
 
+// import the routes
+import router from "./routes/healthcheck.route.js"
+
+app.use('/api/v1/health', router);
+
 export default app;
