@@ -14,9 +14,13 @@ const healthCheck = (req, res) => {
 const healthCheck=asyncHandler(async(req,res)=>{
     res
     .status(200)
-    .json(new ApiResponse(200, {
-        message: "Server is healthy"
-    }))
+    .json(new ApiResponse(
+        200,
+        "success",
+        {
+            message: "Server is healthy"
+        }
+    ))
 })
 
 export default healthCheck;

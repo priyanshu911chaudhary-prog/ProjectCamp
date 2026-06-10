@@ -18,8 +18,10 @@ app.use(cors({
 );
 
 // import the routes
-import router from "./routes/healthcheck.route.js"
+import healthCheckrouter from "./routes/healthcheck.route.js"
+import authRouter from "./routes/auth.route.js"
 
-app.use('/api/v1/health', router);
+app.use('/api/v1/health', healthCheckrouter);
+app.use('/api/v1/auth', authRouter);
 
 export default app;
