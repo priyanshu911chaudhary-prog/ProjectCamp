@@ -12,7 +12,6 @@ export const verifyJWT=asyncHandler(async(req,res,next)=>{
 
     try {
         const decodedToken = jwt.verify(token, process.env.ACCESS_TOKEN_SECRET);
-        console.log("Decoded Token:", decodedToken); // Debugging line
         const user=await User.findById(decodedToken?.userId).select("-password -refreshToken -emailVerificationToken -emailVerificationTokenExpiry -forgotPasswordToken -forgotPasswordTokenExpiry");
         if(!user){
             throw new ApiError(401, "User not found");

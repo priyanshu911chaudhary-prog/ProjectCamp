@@ -78,13 +78,13 @@ const loginUser=asyncHandler(async(req,res)=>{
     const user= await User.findOne({email})
 
     if(!user){
-        throw new ApiError(400, "Invalid email or password", [])
+        throw new ApiError(400, "Invalid email or user doesnt exist", [])
     }
 
     const isPasswordValid= await user.comparePassword(password);
 
     if(!isPasswordValid){
-        throw new ApiError(400, "Invalid email or password", [])
+        throw new ApiError(400, "Invalid password", [])
     }
 
     const {accessToken, refreshToken} = await generateAccessAndRefreshTokens(user._id);
@@ -142,8 +142,8 @@ const getCurrentUser=asyncHandler(async(req,res)=>{
         .status(200)
         .json(new ApiResponse(
             200,
-            req.user,
             "Current user fetched successfully", 
+            req.user
         )
     );
 });
